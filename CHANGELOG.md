@@ -1,3 +1,8 @@
+## [1.0.3] - 2025-09-24
+
+### 📚 Documentation
+
+- Add version 1.0.2 to CHANGELOG.md
 ## [1.0.2] - 2025-09-24
 
 ### 📚 Documentation
