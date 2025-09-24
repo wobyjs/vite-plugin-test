@@ -1,0 +1,45 @@
+{
+    "name": "@woby/vite-plugin-test",
+    "version": "1.0.0",
+    "description": "A Vite plugin for handling test files in development server",
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "run this alone, then commit": "",
+        "git": "git-cliff > CHANGELOG.md && git-commit-m",
+        "bump": "pnpm version patch",
+        "push": "git push",
+        "commit": "pnpm bump && pnpm push",
+        "npmjs": "pnpm publish",
+        "build": "tsup",
+        "dev": "tsup --watch",
+        "test": "vitest"
+    },
+    "keywords": [
+        "vite",
+        "plugin",
+        "test",
+        "testing"
+    ],
+    "author": "Wong Chi Chong",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^24.5.2",
+        "tsup": "^8.0.0",
+        "typescript": "^5.0.0",
+        "vite": "^5.0.0"
+    },
+    "peerDependencies": {
+        "vite": "^5.0.0"
+    },
+    "dependencies": {
+        "chalk": "^5.6.2",
+        "comment-json": "^4.2.5",
+        "glob": "^10.0.0",
+        "json5": "^2.2.3"
+    }
+}

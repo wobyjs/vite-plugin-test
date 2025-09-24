@@ -1,0 +1,19 @@
+{
+    "include": [
+        "./src/**/*.test.{ts,tsx}",
+        "./src/**/*.spec.{ts,tsx}"
+    ],
+    "exclude": [
+        "./src/**/*.skip.*",
+        "./src/**/__tests__/fixtures/**",
+        "./index.test.ts",
+        "./*/index.test.ts"
+    ],
+    "htmlInclude": [
+        "./**/*.test.{htm,html}",
+        "./**/*.spec.{htm,html}"
+    ],
+    "htmlExclude": [
+        "./**/*.skip.{htm,html}"
+    ]
+}
