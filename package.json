@@ -1,6 +1,6 @@
 {
     "name": "@woby/vite-plugin-test",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "A Vite plugin for handling test files in development server",
     "main": "dist/index.js",
     "module": "dist/index.mjs",
