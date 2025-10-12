@@ -13,7 +13,7 @@ const html = `
     <meta charset="UTF-8">
     <title>chk Example Test Runner</title>
     <!-- <link href="./dist/index.css" rel="stylesheet"> -->
-    <link href="./node_modules/chk/dist/index.css" rel="stylesheet">
+    <link href="./node_modules/@woby/chk/dist/index.css" rel="stylesheet">
 </head>
 
 <body>
@@ -22,7 +22,7 @@ const html = `
     <!-- Enabled for debugging -->
     <!-- <script type="module" src="./src/test.tsx"></script> -->
     <script type="module">
-        import { runTests, renderTestComponents } from './node_modules/chk'
+        import { runTests, renderTestComponents } from './node_modules/@woby/chk'
         import * as tests from '../index.test'
         renderTestComponents(tests)
         runTests()
@@ -106,6 +106,18 @@ export function testPlugin(options: TestPluginOptions = {}): PluginOption {
     return {
         name: 'woby-test',
         configureServer(server) {
+            // Print the test URL when server is configured
+            server.httpServer?.on('listening', () => {
+                const address = server.httpServer?.address();
+                if (address) {
+                    const port = typeof address === 'string' ? address : address.port;
+                    const host = typeof address === 'string' ? address : address.address;
+                    const protocol = server.config.server.https ? 'https' : 'http';
+                    const hostname = host === '::' || host === '0.0.0.0' ? 'localhost' : host;
+                    console.log(`  ➜  Test: ${protocol}://${hostname}:${port}/test`);
+                }
+            });
+
             server.middlewares.use(async (req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) => {
                 // Handle the test.html file with combined components
                 if (req.url === '/test' || req.url === '/test/' || req.url === '/test?') {
