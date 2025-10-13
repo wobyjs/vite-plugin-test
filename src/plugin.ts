@@ -107,16 +107,20 @@ export function testPlugin(options: TestPluginOptions = {}): PluginOption {
         name: 'woby-test',
         configureServer(server) {
             // Print the test URL when server is configured
-            server.httpServer?.on('listening', () => {
-                const address = server.httpServer?.address();
-                if (address) {
-                    const port = typeof address === 'string' ? address : address.port;
-                    const host = typeof address === 'string' ? address : address.address;
-                    const protocol = server.config.server.https ? 'https' : 'http';
-                    const hostname = host === '::' || host === '0.0.0.0' ? 'localhost' : host;
-                    console.log(`  ➜  Test: ${protocol}://${hostname}:${port}/test`);
+            setTimeout(() => {
+                if (server.httpServer) {
+                    const address = server.httpServer.address()
+                    if (address) {
+                        const port = typeof address === 'string' ? address : address.port
+                        const host = typeof address === 'string' ? address : address.address
+                        const protocol = server.config.server.https ? 'https' : 'http'
+                        const hostname = host === '::' || host === '0.0.0.0' ? 'localhost' : host
+                        console.log()
+                        console.log(`  ${chalk.green('➜')}  Test:    ${chalk.rgb(255, 105, 180)(`${protocol}://${hostname}:${port}/test`)}`)
+                        console.log()
+                    }
                 }
-            });
+            }, 100) // Small delay to ensure server is ready
 
             server.middlewares.use(async (req: Connect.IncomingMessage, res: ServerResponse, next: Connect.NextFunction) => {
                 // Handle the test.html file with combined components
