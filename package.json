@@ -13,12 +13,12 @@
     ],
     "scripts": {
         "run this alone, then commit": "",
-        "git": "git-cliff > CHANGELOG.md && git-commit-m",
-        "bump": "pnpm version patch",
-        "push": "git push",
-        "commit": "pnpm bump && pnpm push",
-        "npmjs": "pnpm publish",
-        "build": "tsup",
+        "bump": "pnpm version patch --no-git-tag-version",
+        "push": "git push && git push --tags",
+        "npmjs": "pnpm publish --access public",
+        "commit": "pnpm git && pnpm bump && pnpm push",
+        "release": "run-s -c commit npmjs",
+        "build": "tsup && pnpm bump",
         "dev": "tsup --watch",
         "test": "vitest"
     },

@@ -13,7 +13,7 @@ const html = `
     <meta charset="UTF-8">
     <title>chk Example Test Runner</title>
     <!-- <link href="./dist/index.css" rel="stylesheet"> -->
-    <link href="./node_modules/@woby/chk/dist/index.css" rel="stylesheet">
+    <link href="/node_modules/@woby/chk/dist/index.css" rel="stylesheet">
 </head>
 
 <body>
@@ -22,7 +22,7 @@ const html = `
     <!-- Enabled for debugging -->
     <!-- <script type="module" src="./src/test.tsx"></script> -->
     <script type="module">
-        import { runTests, renderTestComponents } from './node_modules/@woby/chk'
+        import { runTests, renderTestComponents } from '/node_modules/@woby/chk'
         import * as tests from '../index.test'
         renderTestComponents(tests)
         runTests()
